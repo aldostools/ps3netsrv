@@ -1,4 +1,5 @@
 #include <stdlib.h>
+#include <stddef.h>
 #include <stdio.h>
 #include <string.h>
 #include <ctype.h>
@@ -885,7 +886,7 @@ bool VIsoFile::buildContent(DirList *dirList, bool joliet)
 			if (!joliet)
 			{
 				record->len_fi = strncpy_upper(&record->fi, fileName, MAX_ISONAME - 3);
-				strcat(&record->fi + record->len_fi, ";1");
+				memcpy((char *)record + offsetof(Iso9660DirectoryRecord, fi) + record->len_fi, ";1", 3);
 				record->len_fi += 2;
 			}
 			else
